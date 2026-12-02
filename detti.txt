@@ -1,0 +1,5 @@
+# Formato: dialetto|italiano   (righe che iniziano con # ignorate)
+# ATTENZIONE: la grafia del salentino cambia da paese a paese. Controlla/aggiusta con un madrelingua!
+Lu sule, lu mare, lu ientu.|Il sole, il mare, il vento.
+Cu dorme nu pija pisci.|Chi dorme non piglia pesci.
+Ue', ce faci?|Ehi, che fai?

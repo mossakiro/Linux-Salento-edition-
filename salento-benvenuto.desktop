@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Benvenuto in Salento Linux
+Comment=Lingua, sfondo e saluto
+Exec=/usr/local/bin/salento-primo-avvio --forza
+Icon=face-smile
+Terminal=false
+Categories=Utility;

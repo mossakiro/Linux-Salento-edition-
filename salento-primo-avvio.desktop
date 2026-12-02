@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Salento Linux - Primo avvio
+Exec=/usr/local/bin/salento-primo-avvio
+Terminal=false
+X-GNOME-Autostart-enabled=true

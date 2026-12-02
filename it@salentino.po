@@ -1,0 +1,26 @@
+# Salento Linux - BOZZA in salentino. Da rivedere con madrelingua: la grafia varia da paese a paese!
+msgid ""
+msgstr ""
+"Project-Id-Version: salento-linux 0.1\n"
+"Language: it@salentino\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Choose your language"
+msgstr "Scegli la lingua toa"
+
+msgid "Welcome to Salento Linux"
+msgstr "Bbenvenuti a Salento Linux"
+
+msgid "The language changes at your next login."
+msgstr "La lingua cangia a lu prossimu accessu."
+
+msgid "Tip: type pausa-caffe in a terminal for a work/coffee-break timer."
+msgstr "Cunsigliu: scrivi pausa-caffe intra lu terminale pe nu timer lavoru/caffè."
+
+msgid "Coffee break! Stretch your legs."
+msgstr "Pausa caffè! Isati nu picca."
+
+msgid "Back to work"
+msgstr "Turnamu allu lavoru"

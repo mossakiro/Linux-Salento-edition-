@@ -1,0 +1,51 @@
+#!/bin/sh
+# Personalizzazioni Salento Linux, eseguite dentro il chroot durante la build.
+set -e
+
+ED=$(cat /etc/salento-edition 2>/dev/null || echo pasticciotto)
+
+# --- 1. Locale: sistema in italiano, messaggi in salentino (poi italiano) come fallback.
+# Il salentino non ha un locale glibc ufficiale: usiamo it_IT per formati/date e
+# la variabile LANGUAGE per cercare prima le traduzioni "it@salentino".
+sed -i 's/^# *\(it_IT.UTF-8 UTF-8\)/\1/; s/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+cat > /etc/default/locale <<LOC
+LANG=it_IT.UTF-8
+LANGUAGE=it_IT@salentino:it_IT:it
+LOC
+
+# --- 2. Compila le traduzioni (dominio "salento") in /usr/share/locale/<lingua>/LC_MESSAGES
+for po in /usr/share/salento/po/*.po; do
+  lang=$(basename "$po" .po)
+  mkdir -p "/usr/share/locale/$lang/LC_MESSAGES"
+  msgfmt -o "/usr/share/locale/$lang/LC_MESSAGES/salento.mo" "$po"
+done
+
+# --- 3. Nome del sistema
+if [ -f /etc/os-release ]; then
+  sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"Salento Linux (${ED}) - basato su Debian\"/" /etc/os-release
+  grep -q '^VARIANT=' /etc/os-release || echo "VARIANT=\"${ED}\"" >> /etc/os-release
+fi
+echo "Salento Linux (${ED}) \\n \\l" > /etc/issue
+
+# --- 4. Sfondo di sistema (desktop-base) = quello dell'edizione
+update-alternatives --install /usr/share/images/desktop-base/desktop-background \
+  desktop-background "/usr/share/backgrounds/salento/${ED}.png" 200 || true
+update-alternatives --set desktop-background "/usr/share/backgrounds/salento/${ED}.png" || true
+
+# --- 5. Detto salentino ad ogni terminale nuovo
+echo 'command -v salento-detto >/dev/null 2>&1 && salento-detto' >> /etc/skel/.bashrc
+
+# --- 6. Branding dell'installer Calamares (best effort: la struttura dipende dal pacchetto)
+BR=$(find /etc/calamares /usr/share/calamares -type d -name debian -path '*branding*' 2>/dev/null | head -n1 || true)
+if [ -n "$BR" ]; then
+  DEST="$(dirname "$BR")/salento"
+  rm -rf "$DEST"; cp -a "$BR" "$DEST"
+  sed -i 's/componentName:.*/componentName:  salento/' "$DEST/branding.desc" || true
+  sed -i 's/Debian GNU\/Linux/Salento Linux/g; s/Debian/Salento Linux/g' "$DEST/branding.desc" || true
+  for f in /etc/calamares/settings.conf /usr/share/calamares/settings.conf; do
+    [ -f "$f" ] && sed -i 's/^branding:.*/branding: salento/' "$f" || true
+  done
+fi
+
+exit 0

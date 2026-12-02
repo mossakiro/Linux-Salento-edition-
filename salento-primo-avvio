@@ -1,0 +1,59 @@
+#!/bin/bash
+# Primo avvio di Salento Linux: lingua (predefinita: salentino), sfondo, benvenuto.
+export TEXTDOMAIN=salento TEXTDOMAINDIR=/usr/share/locale
+FORZA=0; [ "${1:-}" = "--forza" ] && FORZA=1
+MARK="$HOME/.config/salento/primo-avvio-fatto"
+[ "$FORZA" = 0 ] && [ -e "$MARK" ] && exit 0
+mkdir -p "$(dirname "$MARK")"
+
+ED=$(cat /etc/salento-edition 2>/dev/null || echo pasticciotto)
+IMG="/usr/share/backgrounds/salento/$ED.png"
+
+imposta_sfondo() {
+  [ -r "$1" ] || return 0
+  if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage "$1" >/dev/null 2>&1
+  elif command -v xfconf-query >/dev/null 2>&1; then
+    sleep 3  # aspetta che xfdesktop crei le proprietà dei monitor
+    xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E '/last-image$' | while read -r p; do
+      xfconf-query -c xfce4-desktop -p "$p" -s "$1"
+    done
+  fi
+}
+
+scrivi_lingua() {  # $1=LANG  $2=LANGUAGE
+  mkdir -p "$HOME/.config/environment.d" "$HOME/.config/plasma-workspace/env"
+  printf 'LANG=%s\nLANGUAGE=%s\n' "$1" "$2" > "$HOME/.config/environment.d/10-salento-lingua.conf"
+  printf 'export LANG=%s\nexport LANGUAGE=%s\n' "$1" "$2" > "$HOME/.config/plasma-workspace/env/salento-lingua.sh"
+  touch "$HOME/.profile"
+  sed -i '/# salento-lingua$/d' "$HOME/.profile"
+  printf 'export LANG=%s LANGUAGE=%s # salento-lingua\n' "$1" "$2" >> "$HOME/.profile"
+}
+
+imposta_sfondo "$IMG" &
+
+# Lingua: il salentino è il default (se chiudi la finestra resta salentino)
+export LANG=it_IT.UTF-8 LANGUAGE=it_IT@salentino:it_IT:it
+SCELTA=$(zenity --list --radiolist --title="Salento Linux" \
+  --text="$(gettext 'Choose your language')" \
+  --column="" --column="Lingua" \
+  TRUE "Salentino" FALSE "Italiano" FALSE "English" \
+  --width=360 --height=300 2>/dev/null) || SCELTA="Salentino"
+
+case "$SCELTA" in
+  Italiano) L=it_IT.UTF-8; LL=it_IT:it ;;
+  English)  L=en_US.UTF-8; LL=en_US:en ;;
+  *)        L=it_IT.UTF-8; LL=it_IT@salentino:it_IT:it ;;
+esac
+scrivi_lingua "$L" "$LL"
+export LANG="$L" LANGUAGE="$LL"
+
+TESTO=$(printf '<big><b>%s</b></big>\n<i>%s</i>\n\n%s\n%s' \
+  "$(gettext 'Welcome to Salento Linux')" \
+  "$(salento-detto --plain)" \
+  "$(gettext 'The language changes at your next login.')" \
+  "$(gettext 'Tip: type pausa-caffe in a terminal for a work/coffee-break timer.')")
+zenity --info --width=460 --title="Salento Linux — ${ED^}" --text="$TESTO" 2>/dev/null
+
+touch "$MARK"
+wait

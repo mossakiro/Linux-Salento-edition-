@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#5B3F9A"/><stop offset="0.55" stop-color="#F28C6B"/><stop offset="1" stop-color="#FFD9A0"/>
+</linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#1B8FBF"/><stop offset="1" stop-color="#0B4F8A"/>
+</linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+ <stop offset="0" stop-color="#FFF2B0" stop-opacity="0.9"/><stop offset="1" stop-color="#FFF2B0" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1500" cy="700" r="260" fill="url(#glow)"/>
+<circle cx="1500" cy="700" r="90" fill="#FFE27A"/>
+<rect y="700" width="1920" height="380" fill="url(#sea)"/>
+<rect x="1415.0" y="720" width="170" height="6" rx="3" fill="#FFE9A8" opacity="0.80"/><rect x="1385.0" y="754" width="230" height="6" rx="3" fill="#FFE9A8" opacity="0.70"/><rect x="1350.0" y="788" width="300" height="6" rx="3" fill="#FFE9A8" opacity="0.60"/><rect x="1310.0" y="822" width="380" height="6" rx="3" fill="#FFE9A8" opacity="0.50"/><rect x="1350.0" y="856" width="300" height="6" rx="3" fill="#FFE9A8" opacity="0.40"/><rect x="1400.0" y="890" width="200" height="6" rx="3" fill="#FFE9A8" opacity="0.30"/><path d="M0 1080 L0 760 C260 735 560 745 860 810 C980 840 1010 960 1120 1080 Z" fill="#8C6A35"/><path d="M0 1080 L0 860 C300 840 600 870 760 930 C860 970 880 1030 940 1080 Z" fill="#6E5128"/><g><rect x="190" y="520" width="130" height="235" fill="#D8BC82"/><rect x="180" y="500" width="150" height="30" fill="#C6A56A"/><rect x="184" y="482" width="26" height="22" fill="#C6A56A"/><rect x="220" y="482" width="26" height="22" fill="#C6A56A"/><rect x="256" y="482" width="26" height="22" fill="#C6A56A"/><rect x="292" y="482" width="26" height="22" fill="#C6A56A"/><rect x="240" y="610" width="24" height="46" rx="12" fill="#6B4E27"/></g><g transform="translate(600,800) scale(0.8)"><path d="M-30 0 C-20 -120 -60 -200 -40 -300 L-10 -300 C-20 -200 20 -120 30 0 Z" fill="#3B2A1A"/><path d="M0 -150 C60 -200 120 -240 170 -300" stroke="#3B2A1A" stroke-width="22" fill="none"/><path d="M-20 -200 C-80 -250 -150 -270 -190 -330" stroke="#3B2A1A" stroke-width="20" fill="none"/><ellipse cx="-190" cy="-360" rx="120" ry="60" fill="#6B8E4E"/><ellipse cx="-180" cy="-370" rx="84" ry="36" fill="#8FAE6E" opacity="0.8"/><ellipse cx="-60" cy="-390" rx="130" ry="65" fill="#6B8E4E"/><ellipse cx="-50" cy="-400" rx="91" ry="39" fill="#8FAE6E" opacity="0.8"/><ellipse cx="80" cy="-370" rx="120" ry="60" fill="#6B8E4E"/><ellipse cx="90" cy="-380" rx="84" ry="36" fill="#8FAE6E" opacity="0.8"/><ellipse cx="180" cy="-330" rx="110" ry="55" fill="#6B8E4E"/><ellipse cx="190" cy="-340" rx="77" ry="33" fill="#8FAE6E" opacity="0.8"/><ellipse cx="-130" cy="-300" rx="90" ry="45" fill="#6B8E4E"/><ellipse cx="-120" cy="-310" rx="63" ry="27" fill="#8FAE6E" opacity="0.8"/><ellipse cx="30" cy="-320" rx="100" ry="50" fill="#6B8E4E"/><ellipse cx="40" cy="-330" rx="70" ry="30" fill="#8FAE6E" opacity="0.8"/><ellipse cx="120" cy="-420" rx="90" ry="45" fill="#6B8E4E"/><ellipse cx="130" cy="-430" rx="63" ry="27" fill="#8FAE6E" opacity="0.8"/></g><text x="1840" y="1010" text-anchor="end" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#FFF2D8" opacity="0.9">Lu sule, lu mare, lu ientu</text></svg>

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Timer lavoro/pausa. Uso: pausa-caffe [minuti_lavoro=25] [minuti_pausa=5]
+export TEXTDOMAIN=salento TEXTDOMAINDIR=/usr/share/locale
+LAV=${1:-25}; PAU=${2:-5}
+case "$LAV$PAU" in *[!0-9]*) echo "Uso: pausa-caffe [minuti_lavoro] [minuti_pausa]"; exit 1;; esac
+trap 'echo; exit 0' INT TERM
+echo "☕ pausa-caffe: ${LAV} min lavoro / ${PAU} min pausa (Ctrl+C per fermare)"
+while true; do
+  sleep $((LAV*60))
+  notify-send -i face-smile "☕ $(gettext 'Coffee break! Stretch your legs.')" "$(salento-detto --plain)"
+  sleep $((PAU*60))
+  notify-send -i appointment-soon "$(gettext 'Back to work')"
+done

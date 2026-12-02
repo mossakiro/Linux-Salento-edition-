@@ -1,0 +1,34 @@
+# Pacchetti comuni a Pasticciotto e Tarallo (base: Debian 13 "trixie")
+# Installer
+calamares
+calamares-settings-debian
+rsync
+squashfs-tools
+os-prober
+efibootmgr
+grub-efi-amd64-bin
+grub-pc-bin
+cryptsetup
+dosfstools
+e2fsprogs
+btrfs-progs
+parted
+# Lingua / locale
+locales
+gettext
+# Strumenti Salento (script di benvenuto, timer, ecc.)
+zenity
+libnotify-bin
+desktop-base
+# Sistema e rete
+network-manager
+sudo
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+pipewire-audio
+fonts-noto-core
+fonts-noto-color-emoji
+# Browser
+firefox-esr
+firefox-esr-l10n-it

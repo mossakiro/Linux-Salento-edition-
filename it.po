@@ -1,0 +1,26 @@
+# Salento Linux - traduzione italiana
+msgid ""
+msgstr ""
+"Project-Id-Version: salento-linux 0.1\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Choose your language"
+msgstr "Scegli la tua lingua"
+
+msgid "Welcome to Salento Linux"
+msgstr "Benvenuto in Salento Linux"
+
+msgid "The language changes at your next login."
+msgstr "La lingua cambierà al prossimo accesso."
+
+msgid "Tip: type pausa-caffe in a terminal for a work/coffee-break timer."
+msgstr "Suggerimento: scrivi pausa-caffe in un terminale per un timer lavoro/pausa caffè."
+
+msgid "Coffee break! Stretch your legs."
+msgstr "Pausa caffè! Sgranchisci le gambe."
+
+msgid "Back to work"
+msgstr "Si torna al lavoro"

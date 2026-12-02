@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pausa caffè (timer 25/5)
+Comment=Timer lavoro/pausa col detto salentino
+Exec=x-terminal-emulator -e pausa-caffe
+Icon=appointment-soon
+Terminal=false
+Categories=Utility;
