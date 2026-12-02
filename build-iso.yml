@@ -1,0 +1,45 @@
+name: Build ISO Salento Linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      edizione:
+        description: "Edizione da costruire"
+        type: choice
+        options: [pasticciotto, tarallo]
+        default: pasticciotto
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Libera spazio sul runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+          df -h /
+
+      - name: Build dentro un container Debian trixie
+        run: |
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:trixie bash -c '
+            set -e
+            apt-get update
+            apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates
+            ./build.sh ${{ inputs.edizione }}
+          '
+
+      - name: Carica la ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: salento-linux-${{ inputs.edizione }}-iso
+          path: build-${{ inputs.edizione }}/*.iso
+          if-no-files-found: error
+
+      - name: Carica il log (utile se qualcosa va storto)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ inputs.edizione }}
+          path: build-${{ inputs.edizione }}/build.log
