@@ -27,7 +27,7 @@ jobs:
             set -e
             apt-get update
             apt-get install -y live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates
-            ./build.sh ${{ inputs.edizione }}
+            bash ./build.sh ${{ inputs.edizione }}
           '
 
       - name: Carica la ISO
